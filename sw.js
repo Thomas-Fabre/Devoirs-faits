@@ -1,5 +1,5 @@
 var CACHE = "df-v1";
-var FICHIERS = ["./", "index.html", "style.css", "app.js", "chapitre.js", "extras.js", "data/6e-maths.js", "data/6e-autres.js", "manifest.json", "icon.svg"];
+var FICHIERS = ["./", "index.html", "style.css", "app.js", "chapitre.js", "extras.js", "data/6e-maths.js", "data/6e-autres.js", "data/6e-maths-suite.js", "manifest.json", "icon.svg"];
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return Promise.all(FICHIERS.map(function(f){ return c.add(f).catch(function(){}); })); }));
   self.skipWaiting();
