@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoirs faits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Les SDK Firebase seront ajoutés ici à l'étape 5 (avant tout script inline) -->
+</head>
+<body>
+<a class="skip" href="#vue">Aller au contenu</a>
+<header class="top">
+  <h1>Devoirs faits</h1>
+  <button id="btn-confort" type="button" aria-haspopup="dialog">Confort de lecture</button>
+</header>
+<nav id="onglets" aria-label="Niveaux et ressources"></nav>
+<main id="vue" tabindex="-1"></main>
+
+<dialog id="confort" aria-labelledby="confort-titre">
+  <h2 id="confort-titre">Confort de lecture</h2>
+  <label>Taille du texte <input id="c-taille" type="range" min="90" max="200" step="10"></label>
+  <label>Interlignage <input id="c-inter" type="range" min="14" max="22" step="1"></label>
+  <label>Police
+    <select id="c-police">
+      <option value="standard">Standard</option>
+      <option value="lexend">Lexend (confort dyslexie)</option>
+      <option value="atkinson">Atkinson (très lisible)</option>
+    </select>
+  </label>
+  <label>Thème
+    <select id="c-theme">
+      <option value="clair">Clair</option>
+      <option value="creme">Crème</option>
+      <option value="sombre">Sombre</option>
+      <option value="contraste">Contraste élevé</option>
+    </select>
+  </label>
+  <label class="ck"><input id="c-anim" type="checkbox"> Réduire les animations</label>
+  <label class="ck"><input id="c-chrono" type="checkbox"> Désactiver les chronomètres</label>
+  <div class="rangee">
+    <button id="c-lire" type="button">Écouter la page</button>
+    <button id="c-stop" type="button">Stop</button>
+    <button id="c-reset" type="button">Réinitialiser</button>
+    <button id="c-fermer" type="button" class="plein">Fermer</button>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
