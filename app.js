@@ -156,8 +156,8 @@ function afficher(){
   else if (niv && sousBrevet) vueBrevet(vue);
   else if (niv) vueNiveau(niv, vue);
   else if (ongletActif === "ens") vueEnseignant(vue);
-  else if (ongletActif === "allo") vueTexte("Allophones (FLE/FLS)", "Vocabulaire de survie, vocabulaire scolaire par matière, images légendées, audio et glossaires bilingues. Bientôt disponible.", vue);
-  else vueTexte("Adaptations", "Dys, handicaps, FALC, haut potentiel : adaptations pour chaque niveau. Bientôt disponible.", vue);
+  else if (ongletActif === "allo") vueAllophones(vue);
+  else vueAdaptations(vue);
 }
 function demarrer(){
   initReglages(); lierPanneau(); afficher();
