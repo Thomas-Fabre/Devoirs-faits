@@ -21,7 +21,8 @@ var MATIERES = [
 ];
 var ONGLETS = NIVEAUX.map(function(n){return {id:n.id, nom:n.nom};}).concat([
   {id:"allo", nom:"Allophones (FLE/FLS)"},
-  {id:"adapt", nom:"Adaptations"}
+  {id:"adapt", nom:"Adaptations"},
+  {id:"ens", nom:"Enseignant"}
 ]);
 var REGLAGES_DEFAUT = {taille:100, inter:16, police:"standard", theme:"clair", anim:false, chrono:false};
 var reglages = {};
@@ -147,12 +148,14 @@ function vueTexte(titre, texte, vue){
 }
 function afficher(){
   var vue = document.getElementById("vue");
+  var imp = document.getElementById("impression"); if (imp) imp.remove();
   vue.innerHTML = "";
   dessinerOnglets();
   var niv = NIVEAUX.filter(function(n){ return n.id === ongletActif; })[0];
   if (niv && matiereActive) { if (chapitreActif) vueChapitre(vue); else vueMatiere(niv, vue); }
   else if (niv && sousBrevet) vueBrevet(vue);
   else if (niv) vueNiveau(niv, vue);
+  else if (ongletActif === "ens") vueEnseignant(vue);
   else if (ongletActif === "allo") vueTexte("Allophones (FLE/FLS)", "Vocabulaire de survie, vocabulaire scolaire par matière, images légendées, audio et glossaires bilingues. Bientôt disponible.", vue);
   else vueTexte("Adaptations", "Dys, handicaps, FALC, haut potentiel : adaptations pour chaque niveau. Bientôt disponible.", vue);
 }

@@ -42,3 +42,9 @@ dialog .ck input{width:26px;height:26px}
 fieldset.note{margin:10px 0}
 #impression{display:none}
 @media print{body>*:not(#impression){display:none!important}#impression{display:block;color:#000;font-size:12pt}#impression svg{width:60%}}
+#impression{display:none!important}
+@media print{#impression{display:block!important}}
+.scene{text-align:center;background:var(--carte);border:4px solid var(--bord);border-radius:18px;padding:20px;min-height:260px}
+.scene .emo{font-size:5rem;line-height:1.2;animation:pop .5s ease}
+.scene .gros{font-size:1.4rem;font-weight:600}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
